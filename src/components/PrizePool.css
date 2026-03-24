@@ -1,0 +1,66 @@
+
+.prize-pool-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin: 16px 0 28px;
+}
+
+.prize-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.prize-amount {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 5rem;
+  letter-spacing: 6px;
+  color: rgba(255,255,255,0.25);
+  line-height: 1;
+  transition: color 0.4s, text-shadow 0.4s;
+}
+
+.prize-amount.active {
+  color: #ffd740;
+  text-shadow:
+    0 0 30px rgba(255, 215, 64, 0.6),
+    0 0 80px rgba(255, 215, 64, 0.25);
+  animation: prizeGlow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes prizeGlow {
+  from { text-shadow: 0 0 20px rgba(255,215,64,0.5), 0 0 60px rgba(255,215,64,0.2); }
+  to   { text-shadow: 0 0 40px rgba(255,215,64,0.9), 0 0 100px rgba(255,215,64,0.4); }
+}
+
+.revealed-number {
+  font-size: 1rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.75);
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  padding: 6px 20px;
+  border-radius: 50px;
+  animation: fadeSlide 0.4s ease both;
+}
+
+.revealed-number strong {
+  color: #ffd740;
+  font-size: 1.15rem;
+}
+
+.playing-hint {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: rgba(255,255,255,0.35);
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,170 @@
+
+.user-card {
+  position: relative;
+  width: 195px;
+  min-height: 220px;
+  border-radius: 50% 50% 44% 44% / 50% 50% 40% 40%;
+  background: radial-gradient(circle at 38% 30%, #ff5252, #b71c1c);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px 16px 28px;
+  box-shadow:
+    0 12px 40px rgba(183, 28, 28, 0.55),
+    inset 0 3px 12px rgba(255, 255, 255, 0.18),
+    inset 0 -4px 10px rgba(0, 0, 0, 0.3);
+  transition: transform 0.25s cubic-bezier(.34,1.56,.64,1), box-shadow 0.25s;
+  cursor: default;
+  animation: cardDrop 0.5s cubic-bezier(.34,1.56,.64,1) both;
+}
+
+.user-card:nth-child(1) { animation-delay: 0.05s; }
+.user-card:nth-child(2) { animation-delay: 0.15s; }
+.user-card:nth-child(3) { animation-delay: 0.25s; }
+
+@keyframes cardDrop {
+  from { opacity: 0; transform: translateY(-40px) scale(0.8); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.user-card:hover {
+  transform: translateY(-8px) scale(1.04);
+  box-shadow:
+    0 24px 56px rgba(183, 28, 28, 0.65),
+    inset 0 3px 12px rgba(255, 255, 255, 0.18),
+    inset 0 -4px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* WINNER state */
+.user-card.winner {
+  background: radial-gradient(circle at 38% 30%, #69f0ae, #1b5e20);
+  box-shadow:
+    0 0 70px rgba(105, 240, 174, 0.8),
+    0 12px 40px rgba(27, 94, 32, 0.5),
+    inset 0 3px 12px rgba(255, 255, 255, 0.2);
+  animation: winnerPop 0.6s cubic-bezier(.34,1.56,.64,1);
+}
+
+@keyframes winnerPop {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.14) rotate(-2deg); }
+  70%  { transform: scale(0.96) rotate(1deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+/* LOSER state */
+.user-card.loser {
+  opacity: 0.42;
+  filter: grayscale(0.6);
+  transform: scale(0.93);
+}
+
+/* Winner crown badge */
+.winner-crown {
+  position: absolute;
+  top: -22px;
+  font-size: 2rem;
+  animation: crownBounce 1s infinite alternate;
+}
+
+@keyframes crownBounce {
+  from { transform: translateY(0) rotate(-6deg); }
+  to   { transform: translateY(-6px) rotate(6deg); }
+}
+
+/* Avatar circle */
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  border: 2.5px solid rgba(255, 255, 255, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: #fff;
+  font-family: 'Bebas Neue', cursive;
+  letter-spacing: 1px;
+}
+
+/* Number input */
+.guess-input {
+  width: 72px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  border: 2.5px solid rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 800;
+  font-family: 'Nunito', sans-serif;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.guess-input:focus {
+  border-color: #ffd740;
+  background: rgba(255, 215, 64, 0.2);
+  box-shadow: 0 0 12px rgba(255, 215, 64, 0.4);
+}
+
+.guess-input:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.guess-input::-webkit-outer-spin-button,
+.guess-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* User name */
+.user-name {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 1.45rem;
+  letter-spacing: 2.5px;
+  color: #fff;
+  margin: 0;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+/* Balance box */
+.balance-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.22);
+  border-radius: 10px;
+  padding: 5px 16px;
+  min-width: 100px;
+}
+
+.bal-label {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.65);
+}
+
+.bal-amount {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #ffd740;
+  font-family: 'Nunito', sans-serif;
+}
+
+/* Entered guess hint */
+.entered-guess {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.65);
+  letter-spacing: 0.5px;
+  min-height: 16px;
+}
